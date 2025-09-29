@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Scuderia Ferrari</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <img src="assets/ferrari-logo.png" alt="Ferrari Logo" width="100">
+    <h1>About Scuderia Ferrari</h1>
+    <button id="darkModeToggle">Toggle Dark Mode</button>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="stats.html">Stats</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2>🏎️ Who We Are</h2>
+      <p>
+        Scuderia Ferrari is the racing division of Ferrari and the most iconic team in Formula 1 history. Founded in 1929 by Enzo Ferrari, the team has competed in every F1 season since the championship began in 1950.
+      </p>
+    </section>
+
+    <section>
+      <h2>🔥 Our Legacy</h2>
+      <ul>
+        <li><strong>Founded:</strong> 1929</li>
+        <li><strong>F1 Debut:</strong> 1950 Monaco Grand Prix</li>
+        <li><strong>Constructors' Championships:</strong> 16</li>
+        <li><strong>Drivers' Championships:</strong> 15</li>
+        <li><strong>Most Wins:</strong> Michael Schumacher (72 with Ferrari)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🌟 Iconic Drivers</h2>
+      <ul>
+        <li>Michael Schumacher</li>
+        <li>Kimi Räikkönen</li>
+        <li>Sebastian Vettel</li>
+        <li>Fernando Alonso</li>
+        <li>Charles Leclerc</li>
+        <li>Carlos Sainz</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🎯 Our Philosophy</h2>
+      <p>
+        Ferrari stands for passion, precision, and performance. Every car, every race, and every innovation reflects our relentless pursuit of excellence. We race not just to win—but to inspire.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Scuderia Ferrari Fan Site</p>
+    <p>Follow us on
+      <a href="https://twitter.com/ferrari" target="_blank" rel="noopener noreferrer">Twitter</a>,
+      <a href="https://instagram.com/ferrari" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('darkModeToggle');
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+      });
+    });
+  </script>
+
+</body>
+</html>
+

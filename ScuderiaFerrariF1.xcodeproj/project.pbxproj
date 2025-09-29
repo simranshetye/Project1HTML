@@ -1,0 +1,99 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileReference section */
+		099AFBF82E8A716D008098E1 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		099AFBF92E8A71E4008098E1 /* style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = style.css; sourceTree = "<group>"; };
+		099AFBFA2E8A7355008098E1 /* stats.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = stats.html; sourceTree = "<group>"; };
+		099AFBFB2E8A7417008098E1 /* about.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = about.html; sourceTree = "<group>"; };
+		099AFBFC2E8A7427008098E1 /* gallery.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = gallery.html; sourceTree = "<group>"; };
+		099AFBFE2E8A7584008098E1 /* sf25.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = sf25.jpeg; sourceTree = "<group>"; };
+		099AFBFF2E8A7596008098E1 /* sf25.jpeg1 */ = {isa = PBXFileReference; lastKnownFileType = file; path = sf25.jpeg1; sourceTree = "<group>"; };
+		099AFC002E8A75A1008098E1 /* sflogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sflogo.png; sourceTree = "<group>"; };
+		099AFC012E8A77C8008098E1 /* contact.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = contact.html; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		099AFBF12E8A712E008098E1 = {
+			isa = PBXGroup;
+			children = (
+				099AFC012E8A77C8008098E1 /* contact.html */,
+				099AFBFD2E8A7499008098E1 /* assets */,
+				099AFBFC2E8A7427008098E1 /* gallery.html */,
+				099AFBFB2E8A7417008098E1 /* about.html */,
+				099AFBFA2E8A7355008098E1 /* stats.html */,
+				099AFBF92E8A71E4008098E1 /* style.css */,
+				099AFBF82E8A716D008098E1 /* index.html */,
+			);
+			sourceTree = "<group>";
+		};
+		099AFBFD2E8A7499008098E1 /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				099AFC002E8A75A1008098E1 /* sflogo.png */,
+				099AFBFF2E8A7596008098E1 /* sf25.jpeg1 */,
+				099AFBFE2E8A7584008098E1 /* sf25.jpeg */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXProject section */
+		099AFBF22E8A712E008098E1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = 099AFBF52E8A712E008098E1 /* Build configuration list for PBXProject "ScuderiaFerrariF1" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 099AFBF12E8A712E008098E1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+			);
+		};
+/* End PBXProject section */
+
+/* Begin XCBuildConfiguration section */
+		099AFBF62E8A712E008098E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		099AFBF72E8A712E008098E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		099AFBF52E8A712E008098E1 /* Build configuration list for PBXProject "ScuderiaFerrariF1" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				099AFBF62E8A712E008098E1 /* Debug */,
+				099AFBF72E8A712E008098E1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 099AFBF22E8A712E008098E1 /* Project object */;
+}

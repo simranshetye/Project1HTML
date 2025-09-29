@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scuderia Ferrari F1</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <img src="assets/ferrari-logo.png" alt="Ferrari Logo" width="100">
+    <h1>Scuderia Ferrari Formula 1 Team</h1>
+    <button id="darkModeToggle">Toggle Dark Mode</button>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="stats.html">Stats</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <img src="assets/sf24.jpg" alt="Ferrari SF-24 Hero Shot">
+      <div class="hero-text">
+        <h2>Unleashing Speed. Defining Legacy.</h2>
+      </div>
+    </section>
+
+    <section>
+      <h2>Welcome to the World of Ferrari F1</h2>
+      <p translate="no">
+        Scuderia Ferrari is the most successful and legendary team in Formula 1 history.
+        From the roaring V12s of the past to the hybrid SF-24, Ferrari continues to ignite passion.
+      </p>
+
+      <figure>
+        <img src="assets/sf24.jpg" alt="Ferrari SF-24 racing at Monza" width="600">
+        <figcaption>The 2025 SF-24 in action at Monza</figcaption>
+      </figure>
+
+      <p>
+        <a href="assets/ferrari-wallpaper.jpg" download>Download Ferrari Wallpaper</a>
+      </p>
+    </section>
+
+    <section id="championship">
+      <h2>🏆 Live F1 Championship Standings</h2>
+      <div id="driver-standings">Loading driver standings...</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Scuderia Ferrari Fan Site</p>
+    <p>Follow us on
+      <a href="https://twitter.com/ferrari" target="_blank" rel="noopener noreferrer">Twitter</a>,
+      <a href="https://instagram.com/ferrari" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('darkModeToggle');
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+      });
+
+      async function fetchF1Standings() {
+        const response = await fetch('https://ergast.com/api/f1/current/driverStandings.json');
+        const data = await response.json();
+        const standings = data.MRData.StandingsTable.StandingsLists[0].DriverStandings;
+
+        const container = document.getElementById('driver-standings');
+        container.innerHTML = '<table><tr><th>Pos</th><th>Driver</th><th>Team</th><th>Points</th></tr>' +
+          standings.map(driver => {
+            const name = `${driver.Driver.givenName} ${driver.Driver.familyName}`;
+            const team = driver.Constructors[0].name;
+            return `<tr><td>${driver.position}</td><td>${name}</td><td>${team}</td><td>${driver.points}</td></tr>`;
+          }).join('') + '</table>';
+      }
+
+      fetchF1Standings();
+      setInterval(fetchF1Standings, 600000);
+    });
+  </script>
+
+</body>
+</html>
+

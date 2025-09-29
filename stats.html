@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferrari F1 Stats</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <img src="assets/ferrari-logo.png" alt="Ferrari Logo" width="100">
+    <h1>Ferrari F1 Historical & 2025 Stats</h1>
+    <button id="darkModeToggle">Toggle Dark Mode</button>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="stats.html">Stats</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Historical Highlights -->
+    <section>
+      <h2>🏆 Ferrari's F1 Legacy</h2>
+      <ul>
+        <li><strong>First Grand Prix:</strong> 1950 Monaco GP</li>
+        <li><strong>Total Wins:</strong> 243+</li>
+        <li><strong>Constructors' Championships:</strong> 16</li>
+        <li><strong>Drivers' Championships:</strong> 15</li>
+        <li><strong>Most Successful Driver:</strong> Michael Schumacher (5 titles with Ferrari)</li>
+      </ul>
+    </section>
+
+    <!-- Notable Seasons -->
+    <section>
+      <h2>📊 Notable Seasons</h2>
+      <table>
+        <tr><th>Year</th><th>Driver</th><th>Championship Result</th></tr>
+        <tr><td>2004</td><td>Michael Schumacher</td><td>1st (13 wins)</td></tr>
+        <tr><td>2007</td><td>Kimi Räikkönen</td><td>1st (World Champion)</td></tr>
+        <tr><td>2018</td><td>Sebastian Vettel</td><td>2nd</td></tr>
+        <tr><td>2022</td><td>Charles Leclerc</td><td>2nd</td></tr>
+      </table>
+    </section>
+
+    <!-- 2025 Podium Highlights -->
+    <section>
+      <h2>🥇 2025 Podium Finishes</h2>
+      <ul>
+        <li>Charles Leclerc: 5 podiums</li>
+        <li>Lewis Hamilton: 0 podiums (best finishes: P4)</li>
+      </ul>
+      <p><em>Ferrari team principal Fred Vasseur expects Hamilton to reach the podium before season end.</em></p>
+    </section>
+
+    <!-- Constructor Standings -->
+    <section>
+      <h2>🏁 2025 Constructor Standings</h2>
+      <table>
+        <tr><th>Team</th><th>Points</th></tr>
+        <tr><td>McLaren</td><td>623</td></tr>
+        <tr><td>Mercedes</td><td>290</td></tr>
+        <tr><td><strong>Ferrari</strong></td><td><strong>286</strong></td></tr>
+        <tr><td>Red Bull</td><td>272</td></tr>
+        <tr><td>Williams</td><td>101</td></tr>
+      </table>
+      <p><em>Ferrari currently sits 3rd in the Constructors' Championship.</em></p>
+    </section>
+
+    <!-- Live Race Results -->
+    <section id="ferrari-stats">
+      <h2>📈 Ferrari Race Results (2025)</h2>
+      <div id="ferrari-results">Loading Ferrari stats...</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Scuderia Ferrari Fan Site</p>
+    <p>Follow us on
+      <a href="https://twitter.com/ferrari" target="_blank" rel="noopener noreferrer">Twitter</a>,
+      <a href="https://instagram.com/ferrari" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('darkModeToggle');
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+      });
+
+      async function fetchFerrariStats() {
+        const response = await fetch('https://ergast.com/api/f1/current/constructors/ferrari/results.json');
+        const data = await response.json();
+        const races = data.MRData.RaceTable.Races;
+
+        const container = document.getElementById('ferrari-results');
+        container.innerHTML = '<table><tr><th>Race</th><th>Driver</th><th>Position</th></tr>' +
+          races.map(race => {
+            return race.Results.map(result => {
+              const name = `${result.Driver.givenName} ${result.Driver.familyName}`;
+              return `<tr><td>${race.raceName}</td><td>${name}</td><td>${result.position}</td></tr>`;
+            }).join('');
+          }).join('') + '</table>';
+      }
+
+      fetchFerrariStats();
+      setInterval(fetchFerrariStats, 86400000);
+    });
+  </script>
+
+</body>
+</html>
+
